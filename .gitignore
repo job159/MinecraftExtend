@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本機設定（如果你在 config.json 填了 Discord webhook，改成用 config.local.json）
+config.local.json
+
+# Claude Code 本機設定
+.claude/settings.local.json
+
+# OS
+Thumbs.db
+desktop.ini

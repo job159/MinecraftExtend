@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcjs 共享世界監控 — 安裝說明</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --text:#1c1f24; --muted:#6b7280;
+    --line:#e3e6ea; --accent:#2f6fed; --code-bg:#f0f2f5; --ok:#12864a;
+    --warnbg:#fff6e5; --warnline:#f0c265; --warntext:#7a4f00;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#15171b; --card:#1d2026; --text:#e8eaed; --muted:#9aa1ac;
+      --line:#2e333b; --accent:#6f9cf5; --code-bg:#12141a; --ok:#4ade80;
+      --warnbg:#332a14; --warnline:#7a5c1e; --warntext:#f0cd8a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.75 "Noto Sans TC","Microsoft JhengHei",-apple-system,"Segoe UI",sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 20px 80px}
+  header{margin-bottom:36px}
+  h1{font-size:29px;margin:0 0 10px;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin:0}
+  h2{font-size:20px;margin:0 0 4px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 24px;margin-bottom:16px}
+  .head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+  .num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;
+    font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;
+    align-self:flex-start;line-height:1}
+  .step p{margin:8px 0}
+  .step ol,.step ul{margin:8px 0;padding-left:22px}
+  .step li{margin:5px 0}
+  code{background:var(--code-bg);padding:2px 6px;border-radius:5px;
+    font:14px/1.6 Consolas,Menlo,monospace;word-break:break-all}
+  pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;overflow-x:auto;margin:10px 0}
+  pre code{background:none;padding:0;font-size:13px}
+  .copybar{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+  .copybar code{flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line)}
+  button{background:var(--accent);color:#fff;border:0;border-radius:8px;
+    padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  button:hover{filter:brightness(1.08)}
+  button.done{background:var(--ok)}
+  .warn{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warntext);
+    border-radius:8px;padding:12px 16px;margin:12px 0}
+  .warn b{font-weight:700}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px}
+  .hud{background:#14141a;border:1px solid #3a3a44;border-radius:8px;color:#eaeaea;
+    font:13px/1.7 Consolas,Menlo,monospace;padding:12px 16px;max-width:290px;margin:12px 0}
+  .hud .g{color:#2ecc71}.hud .y{color:#ffd479;font-weight:700}.hud .m{color:#8b8b95}
+  .faq{margin-top:34px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 18px;margin-bottom:9px}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{margin:10px 0 4px}
+  footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center}
+  .kbd{background:var(--code-bg);border:1px solid var(--line);border-bottom-width:2px;
+    border-radius:5px;padding:1px 7px;font:13px Consolas,monospace}
+  #manual,#manualFx,#manualPw{margin-top:4px}
+  #manual summary,#manualFx summary,#manualPw summary{cursor:pointer;color:var(--muted);font-size:14px}
+  #manualBox,#manualFxBox,#manualPwBox{width:100%;height:180px;margin-top:10px;padding:10px 12px;resize:vertical;
+    background:var(--code-bg);color:var(--text);border:1px solid var(--line);
+    border-radius:8px;font:12px/1.6 Consolas,Menlo,monospace;white-space:pre;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>mcjs 共享世界監控 — 安裝說明</h1>
+  <p class="sub">照著 1 到 5 做完，大約 10 分鐘。遊戲畫面右上角就會出現一個小面板，<br>
+     告訴你現在有幾個人連進你的世界，有人進出時電腦會跳通知。</p>
+</header>
+
+<div class="step">
+  <div class="head"><div class="num">1</div><div><h2>安裝 Python</h2></div></div>
+  <p>如果電腦已經有 Python，跳過這步。</p>
+  <div class="copybar">
+    <code>https://www.python.org/downloads/</code>
+    <button data-copy="https://www.python.org/downloads/">複製網址</button>
+  </div>
+  <div class="warn">
+    <b>⚠️ 安裝畫面最底下那個「Add Python to PATH」一定要打勾。</b><br>
+    沒勾的話後面會一直說找不到 Python。
+  </div>
+</div>
+
+<div class="step">
+  <div class="head"><div class="num">2</div><div><h2>啟動監控程式</h2></div></div>
+  <p>在資料夾裡找到 <code>start.bat</code>，<b>用滑鼠左鍵點兩下</b>。</p>
+  <p>會跳出一個黑色視窗，出現這幾行就是成功了：</p>
+  <pre><code>Using Python: py
+Starting monitor... close this window to stop.
+
+[13:20:06] 本機狀態 API 已啟動:http://127.0.0.1:8765/status
+[13:20:08] 基準狀態 - mcjs relay:上線</code></pre>
+  <div class="warn">
+    <b>這個黑色視窗要一直開著。</b> 關掉 = 監控停止、通知也不會來。<br>
+    另外<b>一次只能開一個</b>，重開之前記得先把舊的關掉。
+  </div>
+</div>
+
+<div class="step">
+  <div class="head"><div class="num">3</div><div><h2>安裝篡改猴（Tampermonkey）</h2></div></div>
+  <p>這是 Chrome 的擴充功能，用來把小程式掛到遊戲網頁上。</p>
+  <div class="copybar">
+    <code>https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo</code>
+    <button data-copy="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo">複製網址</button>
+  </div>
+  <ol>
+    <li>把上面網址貼到 Chrome 網址列 → <span class="kbd">Enter</span></li>
+    <li>按藍色的 <b>「加到 Chrome」</b></li>
+    <li>跳出來的小框按 <b>「新增擴充功能」</b></li>
+    <li>網址列右邊的 <b>🧩 拼圖圖示</b> → 找到 Tampermonkey → 按旁邊的 <b>圖釘 📌</b> 把它釘出來</li>
+  </ol>
+</div>
+
+<div class="step">
+  <div class="head"><div class="num">4</div><div><h2>打開「允許使用者指令碼」</h2></div></div>
+  <div class="warn">
+    <b>這步最多人卡住，不做的話後面貼了也不會動。</b>
+    新版 Chrome 預設會擋掉這類小程式。
+  </div>
+  <div class="copybar">
+    <code>chrome://extensions/</code>
+    <button data-copy="chrome://extensions/">複製</button>
+  </div>
+  <p class="sub" style="font-size:14px">（這種網址不能用點的，一定要複製後貼到網址列）</p>
+  <ol>
+    <li>貼上面那串到網址列 → <span class="kbd">Enter</span></li>
+    <li>畫面<b>右上角</b>把「<b>開發人員模式</b>」的開關打開</li>
+    <li>找到 Tampermonkey 那張卡片 → 按 <b>「詳細資料」</b></li>
+    <li>往下找到 <b>「允許使用者指令碼 / Allow User Scripts」</b> → 打開</li>
+  </ol>
+</div>
+
+<div class="step">
+  <div class="head"><div class="num">5</div><div><h2>貼上腳本</h2></div></div>
+
+  <table>
+    <tr><th style="width:34%">要貼的東西</th><th>要貼去哪裡</th></tr>
+    <tr>
+      <td><code>hud.user.js</code> 的內容<br>
+          <span class="sub" style="font-size:13px">（按下面按鈕直接複製）</span></td>
+      <td>Tampermonkey 的<b>新腳本編輯器</b></td>
+    </tr>
+  </table>
+
+  <div class="copybar">
+    <button id="copyScript">📋 複製腳本內容</button>
+    <span class="sub" id="copyHint" style="font-size:14px">按一下就複製好了，不用去開檔案</span>
+  </div>
+
+  <details id="manual">
+    <summary>按鈕沒反應？點這裡手動複製</summary>
+    <textarea id="manualBox" readonly spellcheck="false"></textarea>
+    <p class="sub" style="font-size:14px;margin:6px 0 0">
+      在上面框框裡點一下 → <span class="kbd">Ctrl</span>+<span class="kbd">A</span> 全選 →
+      <span class="kbd">Ctrl</span>+<span class="kbd">C</span> 複製。<br>
+      （也可以直接用記事本打開資料夾裡的 <code>hud.user.js</code>，內容一樣）
+    </p>
+  </details>
+
+  <ol>
+    <li>點網址列右邊的 <b>Tampermonkey 圖示</b></li>
+    <li>選單裡選 <b>「建立新腳本…」</b></li>
+    <li>會開一個編輯器分頁，裡面本來就有幾行範本 →
+        在編輯區按 <span class="kbd">Ctrl</span>+<span class="kbd">A</span> 全選</li>
+    <li>按 <span class="kbd">Ctrl</span>+<span class="kbd">V</span> 貼上（把原本的蓋掉）</li>
+    <li>按 <span class="kbd">Ctrl</span>+<span class="kbd">S</span> 存檔 → 分頁標題的星號 <code>*</code> 消失就是存好了</li>
+  </ol>
+
+  <p><b>最後：</b>回到遊戲分頁 <code>play.mcjs.cc</code>，按 <span class="kbd">F5</span> 重新整理。</p>
+  <div class="warn">
+    以後只要改過腳本，<b>都要回遊戲頁按 F5</b>。
+    因為它必須趕在遊戲載入前先跑起來。
+  </div>
+</div>
+
+<div class="step">
+  <div class="head"><div class="num">6</div><div><h2>（選用）攻擊特效</h2></div></div>
+  <p>左鍵攻擊時，準心炸開 <b>衝擊波圓環</b>、<b>交叉刀光</b>、<b>放射閃電</b>與上百顆帶拖尾的火花，
+     配上螢幕震動、邊緣色光與合成音效。</p>
+  <p><b>連擊會升階</b>：連續攻擊時顏色會從金 → 橘 → 桃紅 → 青 → 紫一路變猛，
+     並跳出 <code>NICE</code> / <code>GREAT</code> / <code>INSANE</code> / <code>GODLIKE</code>，
+     每 10 連還有一次 <code>CRITICAL!</code> 大爆發。</p>
+
+  <div class="warn">
+    <b>這是「第二支」腳本，不要覆蓋掉第 5 步那支。</b><br>
+    在 Tampermonkey 裡<b>再建立一個新腳本</b>，兩支可以同時開著。
+  </div>
+
+  <div class="copybar">
+    <button id="copyFx">✨ 複製特效腳本</button>
+    <span class="sub" style="font-size:14px">貼法跟第 5 步一模一樣</span>
+  </div>
+
+  <details id="manualFx">
+    <summary>按鈕沒反應？點這裡手動複製</summary>
+    <textarea id="manualFxBox" readonly spellcheck="false"></textarea>
+    <p class="sub" style="font-size:14px;margin:6px 0 0">
+      或直接用記事本開資料夾裡的 <code>fx.user.js</code>。
+    </p>
+  </details>
+
+  <p style="margin-top:14px">貼好存檔後回遊戲頁按 <span class="kbd">F5</span>，
+     然後<b>點一下畫面讓遊戲抓走滑鼠</b>，再按左鍵就有特效了。</p>
+
+  <table>
+    <tr><th style="width:34%">想調整</th><th>改腳本最上面的 <code>CONFIG</code>，存檔後回遊戲按 F5</th></tr>
+    <tr><td>覺得還不夠誇張</td><td><code>intensity: 1.0</code> → 改成 <code>1.5</code> 或 <code>2</code></td></tr>
+    <tr><td>覺得太亂、太吵</td><td><code>intensity</code> 改 <code>0.6</code>，或把個別效果設成 <code>false</code></td></tr>
+    <tr><td>不要震動</td><td><code>shake: true</code> → <code>false</code></td></tr>
+    <tr><td>不要聲音</td><td><code>sound: true</code> → <code>false</code></td></tr>
+  </table>
+
+  <p class="sub" style="font-size:14px">
+    可以單獨開關的效果：<code>shockwave</code>（衝擊波）、<code>slash</code>（刀光）、
+    <code>sparks</code>（火花）、<code>bolts</code>（閃電）、<code>ring</code>（收縮環）、
+    <code>flash</code>（色光）、<code>shake</code>（震動）、<code>combo</code>（連擊字）、
+    <code>sound</code>（音效）。<br>
+    數值類：<code>sparkCount</code>（火花數量）、<code>shakePx</code>（震動幅度）、
+    <code>critEvery</code>（幾連擊一次爆擊）、<code>maxParticles</code>（粒子上限，電腦卡就調低）。
+  </p>
+
+  <div class="warn">
+    <b>注意：</b>特效是看你「有沒有按左鍵」，不是「有沒有真的打中」。
+    所以揮空、挖方塊也會有特效。
+  </div>
+</div>
+
+<div class="step">
+  <div class="head"><div class="num">7</div><div><h2>（選用）快捷指令：攻擊力 / 挖掘加速 / 無敵 / 裝備包</h2></div></div>
+  <p>按住 <span class="kbd">Alt</span> 加數字鍵，直接把作弊指令送進遊戲，不用每次自己打字。
+     有些是<b>一鍵送一整串</b>（裝備包），有些是<b>開關</b>（再按一次關掉）。</p>
+
+  <div class="warn">
+    <b>只在「你自己開的世界」而且「建立世界時有開啟作弊」才有效。</b><br>
+    進別人的共享世界按了不會有反應 —— 傷害和位置是主機在算的，你這邊改的數字會被丟掉。
+  </div>
+
+  <table>
+    <tr><th style="width:34%">按鍵</th><th>效果</th></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">1</span></td><td>攻擊力拉滿（力量 255 級）</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">2</span></td><td>跳躍提升</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">3</span></td><td>走路速度（迅捷）</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">4</span></td><td>挖掘加速（開關：急迫，挖石頭土方快很多）</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">5</span></td><td>無敵（開關：抗性＋回復＋抗火＋水下呼吸）</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">6</span></td><td>夜視（開關）</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">7</span></td><td>鑽石全套（一鍵給武器、盔甲、食物、火把）</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">8</span></td><td>白天＋放晴</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">9</span></td><td>清怪（清掉附近的怪與掉落物）</td></tr>
+    <tr><td><span class="kbd">Alt</span>+<span class="kbd">0</span></td><td>全部清除（清空效果＋回生存模式）</td></tr>
+  </table>
+
+  <p class="sub" style="font-size:14px">
+    <b>開關</b>的項目按第一次會亮「✔ 開」，再按一次「✘ 關」。<br>
+    要按住 <span class="kbd">Alt</span> 是因為遊戲裡 1~9 本來就是切物品欄，不然一換武器就誤觸。<br>
+    送出時畫面<b>左下角</b>會閃出動作名稱，用來確認有沒有觸發到。
+  </p>
+
+  <div class="warn">
+    <b>這是「第三支」腳本，一樣不要覆蓋前面兩支。</b><br>
+    在 Tampermonkey 裡<b>再建立一個新腳本</b>，三支可以同時開著。
+  </div>
+
+  <div class="copybar">
+    <button id="copyPw">⚡ 複製快捷指令腳本</button>
+    <span class="sub" style="font-size:14px">貼法跟第 5 步一模一樣</span>
+  </div>
+
+  <details id="manualPw">
+    <summary>按鈕沒反應？點這裡手動複製</summary>
+    <textarea id="manualPwBox" readonly spellcheck="false"></textarea>
+    <p class="sub" style="font-size:14px;margin:6px 0 0">
+      或直接用記事本開資料夾裡的 <code>power.user.js</code>。
+    </p>
+  </details>
+
+  <p style="margin-top:14px">貼好存檔後回遊戲頁按 <span class="kbd">F5</span>，
+     進自己的世界後按 <span class="kbd">Alt</span>+<span class="kbd">1</span> 試試看。</p>
+
+  <table>
+    <tr><th style="width:34%">想調整</th><th>改腳本最上面的 <code>ACTIONS</code>，存檔後回遊戲按 F5</th></tr>
+    <tr><td>速度還不夠快</td><td>速度那行的 <code>1 999999 5</code> → 把 <code>5</code> 改成 <code>8</code> 或 <code>10</code></td></tr>
+    <tr><td>想加自己的組合技</td><td><code>cmds: ['指令一', '指令二', …]</code>，一次會依序送出</td></tr>
+    <tr><td>想加開關型</td><td><code>toggle: { on: [...], off: [...] }</code>，按一下開、再按一下關</td></tr>
+    <tr><td>想換修飾鍵</td><td><code>MODIFIER = 'alt'</code> → <code>'ctrl'</code> 或 <code>'shift'</code></td></tr>
+  </table>
+
+  <div class="warn">
+    <b>速度別開太高。</b>倍率超過 10 之後視角會晃到看不清楚，而且地形來不及生成，
+    你會一直跑進還沒載入的空白區塊。
+  </div>
+</div>
+
+<h2 style="margin:34px 0 10px">完成後會長這樣</h2>
+<p class="sub" style="margin-top:0">遊戲畫面右上角（可以用滑鼠拖動它）</p>
+<div class="hud">
+  🛰️ 共享世界監控 &nbsp;▾<br>
+  共享世界 &nbsp;<span class="g">● 分享中</span><br>
+  目前人數 &nbsp;<span class="y">2</span><br>
+  relay &nbsp;<span class="g">● 上線</span> 900ms<br>
+  <span class="m">13:45:02 玩家加入(目前 2 人)</span><br>
+  <span class="m">13:42:18 玩家加入(目前 1 人)</span>
+</div>
+
+<div class="faq">
+  <h2 style="margin:30px 0 12px">遇到問題？</h2>
+
+  <details>
+    <summary>右上角完全沒有東西</summary>
+    <p>三個原因，照順序檢查：</p>
+    <ol>
+      <li>第 4 步的「允許使用者指令碼」沒打開</li>
+      <li>沒有按 <span class="kbd">F5</span> 重新整理遊戲頁</li>
+      <li>腳本沒存到（編輯器分頁標題還有 <code>*</code>）</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>面板出現了，但寫「連不到 monitor.py」</summary>
+    <p>黑色視窗沒開。回第 2 步點兩下 <code>start.bat</code>。<br>
+       面板本身有出現就代表腳本是正常的，只是後端沒啟動。</p>
+  </details>
+
+  <details>
+    <summary>黑色視窗說找不到 Python</summary>
+    <p>裝 Python 的時候沒勾「Add Python to PATH」。<br>
+       重跑一次安裝檔，選「Modify」或直接重裝，記得把那個勾勾打上。</p>
+  </details>
+
+  <details>
+    <summary>黑色視窗一閃就不見了</summary>
+    <p>多半是已經有另一個監控視窗開著。先把舊的關掉，再點一次。</p>
+  </details>
+
+  <details>
+    <summary>人數不會變動</summary>
+    <p>它是在遊戲載入時掛上去的。<b>回遊戲頁按 F5</b>，不要只是重開遊戲。</p>
+  </details>
+
+  <details>
+    <summary>Alt+1 按了沒反應</summary>
+    <p>照順序檢查：</p>
+    <ol>
+      <li>是不是<b>你自己開的世界</b>？進別人的世界一定沒用。</li>
+      <li>建立世界時有沒有<b>開啟作弊</b>？沒開的話指令會被拒絕。</li>
+      <li>畫面左下角有沒有閃出指令？<b>有閃</b>=腳本正常，是遊戲拒絕了指令，
+          先自己按 <span class="kbd">T</span> 手打一次看錯誤訊息。<br>
+          <b>沒閃</b>=腳本沒觸發，回去確認有存檔、有按 F5。</li>
+      <li>都對還是沒用，按 <span class="kbd">F12</span> 開主控台打
+          <code>mcPower('/effect @p 5 999999 255')</code>。
+          這樣還是沒反應，代表遊戲擋掉了合成鍵盤事件，只能手打指令。</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>指令說「Unknown effect」之類的錯誤</summary>
+    <p>版本不同。腳本裡的效果 ID 是照 Minecraft 1.8 寫的，如果 mcjs 跑的是 1.5.2，
+       ID 和指令格式會不一樣。<br>
+       先自己按 <span class="kbd">T</span> 在聊天欄手打，試出能用的寫法，
+       再填回 <code>power.user.js</code> 最上面的 <code>KEYS</code> 裡。</p>
+  </details>
+
+  <details>
+    <summary>想收手機通知</summary>
+    <p>在 Discord 頻道按「編輯頻道 → 整合 → Webhook → 新增 Webhook → 複製網址」，
+       把網址貼進 <code>config.json</code> 的 <code>discord_webhook_url</code> 裡，
+       然後重開 <code>start.bat</code>。</p>
+    <p><b>注意：</b>那串網址等於你頻道的鑰匙，<b>不要把填好的 config.json 傳給別人</b>。</p>
+  </details>
+
+  <details>
+    <summary>想關掉監控</summary>
+    <p>把黑色視窗關掉就好。要連面板一起關，去 Tampermonkey 把腳本的開關切成灰色。</p>
+  </details>
+</div>
+
+<footer>
+  三支腳本的原始檔就在資料夾裡：<code>hud.user.js</code>（監控）、<code>fx.user.js</code>（特效）、
+  <code>power.user.js</code>（快捷指令）。<br>
+  最上面的註解區塊有設定說明，可以直接改。
+</footer>
+
+</div>
+
+<script id="userscript-source" type="text/plain">// ==UserScript==
+// @name         mcjs 共享世界監控 HUD
+// @namespace    mcjs-monitor
+// @version      2.0
+// @description  顯示共享世界是否開啟、目前有幾個人連進來,並把加入/離開事件送到 monitor.py 發 Discord / 桌面通知
+// @author       you
+// @match        https://play.mcjs.cc/*
+// @match        https://*.mcjs.cc/*
+// @connect      127.0.0.1
+// @grant        GM_xmlhttpRequest
+// @grant        GM_addStyle
+// @grant        unsafeWindow
+// @run-at       document-start
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  // 要跟 config.json 的 local_api_port 一致
+  const API_BASE  = 'http://127.0.0.1:8765';
+  const RELAY_HINT = 'relay';   // ws 網址含這個字串就視為共享世界的 relay
+  const REFRESH_MS = 5000;
+
+  // 遊戲跑在頁面主環境,必須拿到真正的 window 才攔得到
+  const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
+
+  const state = {
+    sharing:  false,   // relay 的 WebSocket 是否連著 = 世界有沒有在分享
+    relayUrl: null,
+    players:  0,       // 目前 connected 的 peer 數 = 進來的人數
+    peersSeen: 0,      // 累計建立過幾個 peer
+    events:   [],      // 最近事件
+    monitorOk: false,
+    relayStatus: null, // monitor.py 回報的 relay 探測結果
+  };
+
+  // ================================================================
+  // 1. 攔截 RTCPeerConnection —— 這是「有人進來」的唯一可靠訊號
+  // ================================================================
+  function normalizeState(pc) {
+    // connectionState 是新 API;舊的只有 iceConnectionState
+    const s = pc.connectionState || pc.iceConnectionState || '';
+    if (s === 'connected' || s === 'completed') return 'up';
+    if (s === 'disconnected' || s === 'failed' || s === 'closed') return 'down';
+    return 'pending';
+  }
+
+  function watchPeer(pc) {
+    state.peersSeen++;
+    let counted = false;
+
+    const onChange = () => {
+      const s = normalizeState(pc);
+      if (s === 'up' && !counted) {
+        counted = true;
+        state.players++;
+        pushEvent('join', `玩家加入(目前 ${state.players} 人)`);
+      } else if (s === 'down' && counted) {
+        counted = false;
+        state.players = Math.max(0, state.players - 1);
+        pushEvent('leave', `玩家離開(目前 ${state.players} 人)`);
+      }
+      render();
+    };
+
+    pc.addEventListener('connectionstatechange', onChange);
+    pc.addEventListener('iceconnectionstatechange', onChange);
+
+    // Chrome 在自己呼叫 close() 時「不會」發 connectionstatechange,
+    // 不補這段的話,主動關閉的連線會漏算,人數就會少不回來。
+    try {
+      const origClose = pc.close.bind(pc);
+      pc.close = function () {
+        try { return origClose(); } finally { setTimeout(onChange, 0); }
+      };
+    } catch (e) {}
+
+    render();
+  }
+
+  function hookPeerConnection(name) {
+    const Orig = W[name];
+    if (typeof Orig !== 'function' || Orig.__mcjsHooked) return;
+
+    function Hooked() {
+      // 建構子回傳物件會蓋掉 this,所以 new Hooked() 拿到的就是真的 pc
+      const pc = new Orig(...arguments);
+      try { watchPeer(pc); } catch (e) { /* 絕不能因為監控而弄壞遊戲 */ }
+      return pc;
+    }
+    Hooked.prototype = Orig.prototype;
+    Hooked.__mcjsHooked = true;
+    // 保留 generateCertificate 之類的靜態成員
+    for (const k of Object.getOwnPropertyNames(Orig)) {
+      if (['length', 'name', 'prototype', 'caller', 'arguments'].includes(k)) continue;
+      try { Hooked[k] = Orig[k]; } catch (e) {}
+    }
+    try { W[name] = Hooked; } catch (e) {}
+  }
+
+  // ================================================================
+  // 2. 攔截 WebSocket —— 用來判斷「世界正在分享中」
+  // ================================================================
+  function watchWs(ws, url) {
+    if (!url.toLowerCase().includes(RELAY_HINT)) return;
+    state.relayUrl = url;
+    ws.addEventListener('open', () => {
+      state.sharing = true;
+      pushEvent('share', '共享世界已開啟');
+    });
+    ws.addEventListener('close', () => {
+      state.sharing = false;
+      pushEvent('unshare', '共享世界已關閉 / 與 relay 斷線');
+    });
+  }
+
+  function hookWebSocket() {
+    const Orig = W.WebSocket;
+    if (typeof Orig !== 'function' || Orig.__mcjsHooked) return;
+
+    function Hooked() {
+      const ws = new Orig(...arguments);
+      try { watchWs(ws, String(arguments[0])); } catch (e) {}
+      return ws;
+    }
+    Hooked.prototype = Orig.prototype;
+    Hooked.__mcjsHooked = true;
+    for (const k of ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED']) {
+      try { Hooked[k] = Orig[k]; } catch (e) {}
+    }
+    try { W.WebSocket = Hooked; } catch (e) {}
+  }
+
+  // document-start 就掛,趕在遊戲 classes.js 之前
+  ['RTCPeerConnection', 'webkitRTCPeerConnection', 'mozRTCPeerConnection'].forEach(hookPeerConnection);
+  hookWebSocket();
+
+  // ================================================================
+  // 3. 事件回報給 monitor.py(它負責 Discord / 桌面通知)
+  // ================================================================
+  function stamp() {
+    const d = new Date();
+    return [d.getHours(), d.getMinutes(), d.getSeconds()]
+      .map(n => String(n).padStart(2, '0')).join(':');
+  }
+
+  function pushEvent(kind, text) {
+    state.events.unshift({ kind, text, at: stamp() });
+    if (state.events.length > 6) state.events.pop();
+    render();
+    GM_xmlhttpRequest({
+      method: 'POST',
+      url: API_BASE + '/event',
+      headers: { 'Content-Type': 'application/json' },
+      data: JSON.stringify({ kind, text, players: state.players, sharing: state.sharing }),
+      timeout: 4000,
+      onerror: () => {},
+      ontimeout: () => {},
+    });
+  }
+
+  // ================================================================
+  // 4. HUD
+  // ================================================================
+  let box = null;
+
+  function buildUI() {
+    if (box || !document.body) return;
+
+    GM_addStyle(`
+      #mcjs-hud{position:fixed;top:12px;right:12px;z-index:2147483647;
+        font-family:Consolas,Menlo,monospace;font-size:12px;color:#eaeaea;
+        background:rgba(20,20,24,.86);border:1px solid #3a3a44;border-radius:8px;
+        padding:8px 10px;min-width:210px;box-shadow:0 4px 14px rgba(0,0,0,.4);
+        user-select:none;backdrop-filter:blur(2px);}
+      #mcjs-hud .hud-title{font-weight:bold;margin-bottom:6px;display:flex;
+        justify-content:space-between;align-items:center;cursor:move;color:#fff;gap:10px;}
+      #mcjs-hud .row{display:flex;justify-content:space-between;gap:12px;
+        padding:3px 0;border-top:1px solid #2a2a30;}
+      #mcjs-hud .name{color:#cfcfd6;}
+      #mcjs-hud .up{color:#2ecc71;} #mcjs-hud .down{color:#e74c3c;}
+      #mcjs-hud .idle{color:#888;} #mcjs-hud .ping{color:#9ad;}
+      #mcjs-hud .big{font-size:15px;font-weight:bold;color:#ffd479;}
+      #mcjs-hud .ev{border-top:1px solid #2a2a30;margin-top:6px;padding-top:4px;}
+      #mcjs-hud .ev div{color:#9a9aa4;font-size:10px;padding:1px 0;}
+      #mcjs-hud .ev .join{color:#2ecc71;} #mcjs-hud .ev .leave{color:#e0a030;}
+      #mcjs-hud .foot{margin-top:5px;color:#666;font-size:10px;text-align:right;}
+      #mcjs-hud .err{color:#c66;font-size:10px;}
+      #mcjs-hud .toggle{cursor:pointer;color:#888;}
+    `);
+
+    box = document.createElement('div');
+    box.id = 'mcjs-hud';
+    box.innerHTML = `
+      <div class="hud-title">
+        <span>🛰️ 共享世界監控</span>
+        <span class="toggle" title="收合/展開">▾</span>
+      </div>
+      <div class="hud-body"><div class="foot">啟動中…</div></div>
+    `;
+    document.body.appendChild(box);
+
+    let collapsed = false;
+    box.querySelector('.toggle').addEventListener('click', () => {
+      collapsed = !collapsed;
+      box.querySelector('.hud-body').style.display = collapsed ? 'none' : 'block';
+      box.querySelector('.toggle').textContent = collapsed ? '▸' : '▾';
+    });
+
+    (function makeDraggable(el, handle) {
+      let sx, sy, ox, oy, drag = false;
+      handle.addEventListener('mousedown', (e) => {
+        drag = true; sx = e.clientX; sy = e.clientY;
+        const r = el.getBoundingClientRect(); ox = r.left; oy = r.top;
+        e.preventDefault(); e.stopPropagation();
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!drag) return;
+        el.style.left = (ox + e.clientX - sx) + 'px';
+        el.style.top  = (oy + e.clientY - sy) + 'px';
+        el.style.right = 'auto';
+      });
+      window.addEventListener('mouseup', () => { drag = false; });
+    })(box, box.querySelector('.hud-title'));
+
+    render();
+  }
+
+  function escapeHtml(t) {
+    return String(t).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function render() {
+    if (!box) return;
+    const body = box.querySelector('.hud-body');
+
+    const share = state.sharing
+      ? '<span class="up">● 分享中</span>'
+      : '<span class="idle">○ 未分享</span>';
+
+    let html = '';
+    html += `<div class="row"><span class="name">共享世界</span><span>${share}</span></div>`;
+    html += `<div class="row"><span class="name">目前人數</span><span class="big">${state.players}</span></div>`;
+
+    if (state.relayStatus) {
+      const s = state.relayStatus;
+      const st = s.up
+        ? `<span class="up">● 上線</span> <span class="ping">${s.latency_ms}ms</span>`
+        : `<span class="down">● 下線</span>`;
+      html += `<div class="row"><span class="name">relay</span><span>${st}</span></div>`;
+    } else if (!state.monitorOk) {
+      html += `<div class="row"><span class="err">連不到 monitor.py</span></div>`;
+      html += `<div class="foot">通知功能需要 start.bat</div>`;
+    }
+
+    if (state.events.length) {
+      html += '<div class="ev">';
+      for (const e of state.events) {
+        html += `<div class="${escapeHtml(e.kind)}">${e.at} ${escapeHtml(e.text)}</div>`;
+      }
+      html += '</div>';
+    }
+
+    html += `<div class="foot">peer 累計 ${state.peersSeen}</div>`;
+    body.innerHTML = html;
+  }
+
+  // ================================================================
+  // 5. 每 5 秒拉一次 monitor.py 的 relay 狀態
+  // ================================================================
+  function poll() {
+    GM_xmlhttpRequest({
+      method: 'GET',
+      url: API_BASE + '/status',
+      timeout: 4000,
+      onload: (res) => {
+        try {
+          const data = JSON.parse(res.responseText);
+          state.monitorOk = true;
+          state.relayStatus = (data.servers && data.servers[0]) || null;
+        } catch (e) {
+          state.monitorOk = false; state.relayStatus = null;
+        }
+        render();
+      },
+      onerror:   () => { state.monitorOk = false; state.relayStatus = null; render(); },
+      ontimeout: () => { state.monitorOk = false; state.relayStatus = null; render(); },
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildUI);
+  } else {
+    buildUI();
+  }
+  poll();
+  setInterval(poll, REFRESH_MS);
+})();
+</script>
+<script id="fx-source" type="text/plain">// ==UserScript==
+// @name         mcjs 攻擊特效 (絢麗版)
+// @namespace    mcjs-monitor
+// @version      2.0
+// @description  左鍵攻擊時爆出衝擊波、刀光、閃電、上百顆火花與連擊升階。純畫面疊加,不改遊戲。
+// @author       you
+// @match        https://play.mcjs.cc/*
+// @match        https://*.mcjs.cc/*
+// @grant        GM_addStyle
+// @run-at       document-idle
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  // ================================================================
+  // 設定 —— 想關掉哪個就改成 false
+  // ================================================================
+  const CONFIG = {
+    intensity:   1.0,   // 總強度倍率。想更誇張改 1.5、2;想收斂改 0.6
+
+    shockwave:   true,  // 衝擊波圓環
+    slash:       true,  // 交叉刀光
+    sparks:      true,  // 火花粒子(帶拖尾)
+    bolts:       true,  // 放射閃電
+    ring:        true,  // 準心收縮環
+    flash:       true,  // 全螢幕色光
+    shake:       true,  // 螢幕震動
+    combo:       true,  // 連擊數字
+    sound:       true,  // 打擊音效
+
+    sparkCount:  46,    // 每次幾顆火花(會再乘上連擊加成)
+    shakePx:     14,    // 震動最大幅度(像素)
+    comboWindowMs: 1100,// 多久內再打算連擊
+    critEvery:   10,    // 每幾連擊來一次爆擊
+    cooldownMs:  55,    // 兩次特效最短間隔,防止狂點爆量
+    maxParticles: 900,  // 粒子上限,保護效能
+
+    requirePointerLock: true,  // 只有遊戲抓走滑鼠時才觸發
+  };
+
+  // 連擊階級 —— 打越多顏色越猛
+  const TIERS = [
+    { at: 0,  name: '',          hues: [45, 55, 38],   text: '#ffe9a0' },
+    { at: 5,  name: 'NICE',      hues: [25, 12, 35],   text: '#ffb46b' },
+    { at: 10, name: 'GREAT',     hues: [330, 300, 350],text: '#ff86d8' },
+    { at: 20, name: 'INSANE',    hues: [190, 210, 170],text: '#7ce8ff' },
+    { at: 35, name: 'GODLIKE',   hues: [270, 300, 180],text: '#c9a3ff' },
+  ];
+  function tierOf(c) {
+    let t = TIERS[0];
+    for (const x of TIERS) if (c >= x.at) t = x;
+    return t;
+  }
+
+  // ================================================================
+  // 疊加用的 canvas(不吃滑鼠事件,永遠蓋在最上層)
+  // ================================================================
+  GM_addStyle(`
+    #mcfx-cv{position:fixed;inset:0;width:100vw;height:100vh;
+      pointer-events:none;z-index:2147483646;}
+  `);
+
+  const cv = document.createElement('canvas');
+  cv.id = 'mcfx-cv';
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);   // 上限 2,4K 螢幕才不會太重
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * DPR);
+    cv.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // ================================================================
+  // 特效資料
+  // ================================================================
+  const sparks = [];   // 火花
+  const waves  = [];   // 衝擊波 / 收縮環
+  const slashes= [];   // 刀光
+  const boltsA = [];   // 閃電
+  const texts  = [];   // 文字
+  let flashFx  = null; // 全螢幕色光
+  let shakeAmp = 0;    // 震動剩餘幅度
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function spawnSparks(n, tier, big) {
+    if (!CONFIG.sparks) return;
+    const room = CONFIG.maxParticles - sparks.length;
+    n = Math.min(n, Math.max(0, room));
+    for (let i = 0; i < n; i++) {
+      const ang = rand(0, Math.PI * 2);
+      const spd = rand(2.2, 12) * (big ? 1.7 : 1) * CONFIG.intensity;
+      sparks.push({
+        x: W / 2, y: H / 2, px: W / 2, py: H / 2,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        life: 0, max: rand(320, 760),
+        size: rand(1.2, 3.4) * (big ? 1.5 : 1),
+        hue: tier.hues[(Math.random() * tier.hues.length) | 0] + rand(-8, 8),
+      });
+    }
+  }
+
+  function spawnWave(opts) {
+    waves.push(Object.assign({
+      life: 0, max: 460, r0: 6, r1: Math.max(W, H) * 0.42,
+      width: 9, hue: 45, shrink: false,
+    }, opts));
+  }
+
+  function spawnSlash(tier) {
+    if (!CONFIG.slash) return;
+    const base = rand(0, Math.PI);
+    for (let i = 0; i < 2; i++) {
+      slashes.push({
+        life: 0, max: 260,
+        ang: base + i * (Math.PI / 2) + rand(-0.25, 0.25),
+        len: rand(150, 300) * CONFIG.intensity,
+        hue: tier.hues[i % tier.hues.length],
+      });
+    }
+  }
+
+  function spawnBolts(tier, big) {
+    if (!CONFIG.bolts) return;
+    const n = (big ? 7 : 4);
+    for (let i = 0; i < n; i++) {
+      const ang = rand(0, Math.PI * 2);
+      const len = rand(110, 260) * CONFIG.intensity;
+      // 先算好折線,之後每幀只是畫出來,不重算(才不會抖成雜訊)
+      const pts = [];
+      const seg = 6;
+      for (let s = 0; s <= seg; s++) {
+        const t = s / seg;
+        const off = s === 0 || s === seg ? 0 : rand(-22, 22);
+        const a = ang + off / 180;
+        pts.push([Math.cos(a) * len * t, Math.sin(a) * len * t]);
+      }
+      boltsA.push({ life: 0, max: 200, pts, hue: tier.hues[i % tier.hues.length] });
+    }
+  }
+
+  function spawnText(str, tier, big) {
+    // 同類型的字同時只留一個。連擊 10 會同時觸發階級字和爆擊字,不清掉會疊在一起。
+    for (let i = texts.length - 1; i >= 0; i--) {
+      if (!!texts[i].big === !!big) texts.splice(i, 1);
+    }
+    texts.push({
+      life: 0, max: big ? 900 : 620, str,
+      color: tier.text, big: !!big,
+      dy: big ? -6 : 0,
+    });
+  }
+
+  // ================================================================
+  // 繪製
+  // ================================================================
+  function drawSparks(dt) {
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.life += dt;
+      if (p.life >= p.max) { sparks.splice(i, 1); continue; }
+      const k = dt / 16.67;
+      p.px = p.x; p.py = p.y;
+      p.x += p.vx * k;
+      p.y += p.vy * k;
+      p.vy += 0.22 * k;          // 重力
+      p.vx *= Math.pow(0.965, k); // 空氣阻力
+      p.vy *= Math.pow(0.965, k);
+
+      const a = 1 - p.life / p.max;
+      ctx.strokeStyle = `hsla(${p.hue},100%,${58 + 30 * a}%,${a})`;
+      ctx.lineWidth = p.size * a;
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+  }
+
+  function drawWaves(dt) {
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const w = waves[i];
+      w.life += dt;
+      if (w.life >= w.max) { waves.splice(i, 1); continue; }
+      const t = w.life / w.max;
+      const e = w.shrink ? 1 - t : 1 - Math.pow(1 - t, 3);  // 收縮環 vs 爆開環
+      const r = w.r0 + (w.r1 - w.r0) * e;
+      const a = (1 - t) * (w.shrink ? 1 : 0.85);
+      ctx.strokeStyle = `hsla(${w.hue},100%,70%,${a})`;
+      ctx.lineWidth = Math.max(0.5, w.width * (1 - t));
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, Math.max(0.5, r), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  function drawSlashes(dt) {
+    for (let i = slashes.length - 1; i >= 0; i--) {
+      const s = slashes[i];
+      s.life += dt;
+      if (s.life >= s.max) { slashes.splice(i, 1); continue; }
+      const t = s.life / s.max;
+      const a = 1 - t;
+      const grow = 0.55 + 0.45 * Math.min(1, t * 3);
+      const dx = Math.cos(s.ang) * s.len * grow;
+      const dy = Math.sin(s.ang) * s.len * grow;
+      const g = ctx.createLinearGradient(W/2 - dx, H/2 - dy, W/2 + dx, H/2 + dy);
+      g.addColorStop(0,   `hsla(${s.hue},100%,70%,0)`);
+      g.addColorStop(0.5, `hsla(${s.hue},100%,88%,${a})`);
+      g.addColorStop(1,   `hsla(${s.hue},100%,70%,0)`);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 7 * a * CONFIG.intensity;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(W/2 - dx, H/2 - dy);
+      ctx.lineTo(W/2 + dx, H/2 + dy);
+      ctx.stroke();
+    }
+  }
+
+  function drawBolts(dt) {
+    for (let i = boltsA.length - 1; i >= 0; i--) {
+      const b = boltsA[i];
+      b.life += dt;
+      if (b.life >= b.max) { boltsA.splice(i, 1); continue; }
+      const a = 1 - b.life / b.max;
+      ctx.strokeStyle = `hsla(${b.hue},100%,82%,${a})`;
+      ctx.lineWidth = 2.4 * a;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 + b.pts[0][0], H / 2 + b.pts[0][1]);
+      for (let s = 1; s < b.pts.length; s++) {
+        ctx.lineTo(W / 2 + b.pts[s][0], H / 2 + b.pts[s][1]);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function drawFlash(dt) {
+    if (!flashFx) return;
+    flashFx.life += dt;
+    if (flashFx.life >= flashFx.max) { flashFx = null; return; }
+    const a = (1 - flashFx.life / flashFx.max) * flashFx.strength;
+    // 只染畫面邊緣。內圈要留得夠大,不然整個遊戲畫面會被洗成一片色。
+    const g = ctx.createRadialGradient(W/2, H/2, Math.min(W,H) * 0.40, W/2, H/2, Math.max(W,H) * 0.78);
+    g.addColorStop(0,    `hsla(${flashFx.hue},100%,60%,0)`);
+    g.addColorStop(0.72, `hsla(${flashFx.hue},100%,58%,${(a * 0.35).toFixed(3)})`);
+    g.addColorStop(1,    `hsla(${flashFx.hue},100%,55%,${a.toFixed(3)})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawTexts(dt) {
+    for (let i = texts.length - 1; i >= 0; i--) {
+      const x = texts[i];
+      x.life += dt;
+      if (x.life >= x.max) { texts.splice(i, 1); continue; }
+      const t = x.life / x.max;
+      const a = t < 0.12 ? t / 0.12 : Math.max(0, 1 - (t - 0.12) / 0.88);
+      const pop = t < 0.16 ? 0.5 + (t / 0.16) * 0.75 : 1.25 - Math.min(0.25, (t - 0.16) * 1.1);
+      const size = (x.big ? 62 : 44) * pop * CONFIG.intensity;
+      // 連擊數字要離準心夠遠,不然會被中央的火花光團蓋住
+      const y = H / 2 + (x.big ? -96 : 104) + x.dy * (t * 40);
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.font = `900 ${size.toFixed(1)}px Impact, "Arial Black", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = size * 0.14;
+      ctx.strokeStyle = `rgba(0,0,0,${a * 0.85})`;
+      ctx.strokeText(x.str, W / 2, y);
+      ctx.shadowColor = x.color;
+      ctx.shadowBlur = 22 * a;
+      ctx.fillStyle = x.color;
+      ctx.globalAlpha = a;
+      ctx.fillText(x.str, W / 2, y);
+      ctx.restore();
+    }
+  }
+
+  // 震動:只往左上位移。往右/下會撐大頁面可捲動範圍,每次攻擊閃一下捲軸。
+  let gameCanvas = null;
+  function applyShake(dt) {
+    if (!CONFIG.shake) return;
+    if (!gameCanvas || !gameCanvas.isConnected) {
+      gameCanvas = document.querySelector('canvas:not(#mcfx-cv)');
+    }
+    if (!gameCanvas) return;
+    if (shakeAmp <= 0.15) {
+      if (gameCanvas.style.transform) gameCanvas.style.transform = '';
+      shakeAmp = 0;
+      return;
+    }
+    const x = -Math.random() * shakeAmp;
+    const y = -Math.random() * shakeAmp;
+    gameCanvas.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    shakeAmp *= Math.pow(0.86, dt / 16.67);
+  }
+
+  // ================================================================
+  // 主迴圈 —— 沒東西可畫時就完全停下來,不佔效能
+  // ================================================================
+  let running = false, lastT = 0, lastFrameAt = 0, token = 0;
+
+  function alive() {
+    return sparks.length || waves.length || slashes.length ||
+           boltsA.length || texts.length || flashFx || shakeAmp > 0.15;
+  }
+
+  function frame(dt) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';   // 加法混色 = 發光感
+    ctx.lineCap = 'round';
+
+    drawWaves(dt);
+    drawSlashes(dt);
+    drawBolts(dt);
+    drawSparks(dt);
+    drawFlash(dt);
+
+    ctx.globalCompositeOperation = 'source-over';
+    drawTexts(dt);
+
+    applyShake(dt);
+  }
+
+  function cleanup() {
+    running = false;
+    ctx.clearRect(0, 0, W, H);
+    shakeAmp = 0;
+    // 一定要還原遊戲畫布,不然它會歪在那裡回不來
+    if (gameCanvas && gameCanvas.style.transform) gameCanvas.style.transform = '';
+  }
+
+  function start() {
+    // running 卡住的話特效會永遠不再出現(例如 loop 裡拋例外、rAF 鏈被打斷)。
+    // 用「上一幀是多久以前」判斷鏈是否還活著,停超過 500ms 就強制重啟。
+    if (running && Date.now() - lastFrameAt < 500) return;
+
+    running = true;
+    lastT = performance.now();
+    lastFrameAt = Date.now();
+
+    const mine = ++token;               // 世代權杖:舊的鏈會自己淘汰,不會變兩倍速
+    const step = (now) => {
+      if (mine !== token) return;
+      lastFrameAt = Date.now();
+      const dt = Math.min(48, now - lastT);
+      lastT = now;
+      try {
+        frame(dt);
+      } catch (e) {
+        cleanup();                      // 出事就收乾淨,下次攻擊還能重啟
+        return;
+      }
+      if (alive()) requestAnimationFrame(step);
+      else cleanup();
+    };
+    requestAnimationFrame(step);
+  }
+
+  // 切到別的分頁時 rAF 會停,若剛好停在震動中,畫面會歪著不動。先還原。
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cleanup();
+  });
+
+  // ================================================================
+  // 音效 —— WebAudio 現場合成,不需要任何音檔
+  // ================================================================
+  let audioCtx = null, noiseBuf = null;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const len = Math.floor(audioCtx.sampleRate * 0.25);
+      noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playHit(combo, crit) {
+    if (!CONFIG.sound) return;
+    try {
+      const ac = ensureAudio();
+      const t = ac.currentTime;
+
+      // 1) 悶響:白噪音過低通
+      const src = ac.createBufferSource();
+      src.buffer = noiseBuf;
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(1400, t);
+      lp.frequency.exponentialRampToValueAtTime(180, t + 0.16);
+      const ng = ac.createGain();
+      ng.gain.setValueAtTime(0.32, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+      src.connect(lp).connect(ng).connect(ac.destination);
+      src.start(t); src.stop(t + 0.2);
+
+      // 2) 金屬感:隨連擊升高的下滑音
+      const osc = ac.createOscillator();
+      const og = ac.createGain();
+      const base = 720 * Math.pow(1.045, Math.min(combo, 24));
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(base, t);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.42, t + 0.11);
+      og.gain.setValueAtTime(0.14, t);
+      og.gain.exponentialRampToValueAtTime(0.0008, t + 0.15);
+      osc.connect(og).connect(ac.destination);
+      osc.start(t); osc.stop(t + 0.16);
+
+      // 3) 爆擊:疊一組上揚和弦
+      if (crit) {
+        [0, 4, 7, 12].forEach((semi, i) => {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          const f = 440 * Math.pow(2, semi / 12);
+          o.type = 'square';
+          o.frequency.setValueAtTime(f, t + i * 0.03);
+          o.frequency.exponentialRampToValueAtTime(f * 2, t + 0.3 + i * 0.03);
+          g.gain.setValueAtTime(0.05, t + i * 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0006, t + 0.42 + i * 0.03);
+          o.connect(g).connect(ac.destination);
+          o.start(t + i * 0.03); o.stop(t + 0.45 + i * 0.03);
+        });
+      }
+    } catch (e) { /* 沒聲音也不能影響遊戲 */ }
+  }
+
+  // ================================================================
+  // 觸發
+  // ================================================================
+  let comboCount = 0, comboTimer = null, lastFx = 0;
+
+  function fire() {
+    const now = Date.now();
+    if (now - lastFx < CONFIG.cooldownMs) return;
+    lastFx = now;
+
+    comboCount++;
+    clearTimeout(comboTimer);
+    comboTimer = setTimeout(() => { comboCount = 0; }, CONFIG.comboWindowMs);
+
+    const tier = tierOf(comboCount);
+    const crit = CONFIG.critEvery > 0 && comboCount % CONFIG.critEvery === 0;
+    const boost = 1 + Math.min(comboCount, 30) * 0.03;   // 連擊加成
+
+    if (CONFIG.shockwave) {
+      spawnWave({ hue: tier.hues[0], r1: (crit ? 0.72 : 0.42) * Math.max(W, H),
+                  width: (crit ? 18 : 10) * CONFIG.intensity, max: crit ? 640 : 440 });
+      if (crit) spawnWave({ hue: tier.hues[1], r1: 0.55 * Math.max(W, H),
+                            width: 8, max: 800 });
+    }
+    if (CONFIG.ring) {
+      spawnWave({ hue: tier.hues[1], r0: 4, r1: 64 * CONFIG.intensity,
+                  width: 4, max: 240, shrink: true });
+    }
+    spawnSlash(tier);
+    spawnBolts(tier, crit);
+    spawnSparks(Math.round(CONFIG.sparkCount * boost * CONFIG.intensity), tier, crit);
+
+    if (CONFIG.flash) {
+      flashFx = { life: 0, max: crit ? 340 : 240, hue: tier.hues[0],
+                  strength: (crit ? 0.30 : 0.16) * CONFIG.intensity };
+    }
+    if (CONFIG.shake) {
+      shakeAmp = Math.min(CONFIG.shakePx * (crit ? 1.8 : 1) * CONFIG.intensity, 40);
+    }
+    if (CONFIG.combo) {
+      if (crit)                       spawnText('CRITICAL!', tier, true);
+      else if (tier.name && comboCount === tier.at) spawnText(tier.name, tier, true);
+      if (comboCount >= 2)            spawnText('×' + comboCount, tier, false);
+    }
+
+    playHit(comboCount, crit);
+    start();
+  }
+
+  window.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;                                            // 只認左鍵
+    if (CONFIG.requirePointerLock && !document.pointerLockElement) return; // 不在遊戲中就不放
+    fire();
+  }, true);
+
+  // 給測試 / 給你自己在 console 玩
+  window.mcfxTest = fire;
+  window.mcfxConfig = CONFIG;
+})();
+</script>
+<script id="pw-source" type="text/plain">// ==UserScript==
+// @name         mcjs 快捷指令
+// @namespace    mcjs-monitor
+// @version      2.0
+// @description  Alt+數字直接送出遊戲指令(攻擊力、挖掘加速、無敵、裝備包…)。只在你自己主持、且已開啟作弊的世界有效。
+// @author       you
+// @match        https://play.mcjs.cc/*
+// @match        https://*.mcjs.cc/*
+// @run-at       document-idle
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  // ================================================================
+  // 想改指令、想換按鍵,只動這一塊
+  //   cmds   : 按一下就依序送出的指令(可以放很多條 = 組合技)
+  //   toggle : 開關型。第一次按送 on,再按一次送 off
+  // ================================================================
+  const ACTIONS = {
+    'Digit1': { name: '攻擊力', cmds: ['/effect @p 5 999999 255'] },      // 力量拉滿
+    'Digit2': { name: '跳躍',   cmds: ['/effect @p 8 999999 5'] },        // 跳躍提升
+    'Digit3': { name: '速度',   cmds: ['/effect @p 1 999999 5'] },        // 迅捷,想更快改 8~10
+
+    'Digit4': { name: '挖掘加速', toggle: {   // 急迫,挖石頭土方快很多
+      on:  ['/effect @p 3 999999 5'],
+      off: ['/effect @p 3 0'],
+    }},
+
+    'Digit5': { name: '無敵', toggle: {   // 抗性+回復+抗火+水下呼吸,幾乎打不死
+      on:  ['/effect @p 11 999999 255', '/effect @p 10 999999 255',
+            '/effect @p 12 999999 0',   '/effect @p 13 999999 0'],
+      off: ['/effect @p 11 0', '/effect @p 10 0', '/effect @p 12 0', '/effect @p 13 0'],
+    }},
+
+    'Digit6': { name: '夜視', toggle: {
+      on:  ['/effect @p 16 999999 0'],
+      off: ['/effect @p 16 0'],
+    }},
+
+    'Digit7': { name: '鑽石全套', cmds: [   // 一鍵拿整套裝備
+      '/give @p diamond_sword',     '/give @p diamond_pickaxe',
+      '/give @p diamond_axe',       '/give @p diamond_helmet',
+      '/give @p diamond_chestplate','/give @p diamond_leggings',
+      '/give @p diamond_boots',     '/give @p cooked_beef 64',
+      '/give @p torch 64',
+    ]},
+
+    'Digit8': { name: '白天放晴', cmds: ['/time set day', '/weather clear'] },
+    'Digit9': { name: '清怪',     cmds: ['/kill @e[type=!Player,r=40]'] },   // 清掉附近 40 格的怪與掉落物
+    'Digit0': { name: '全部清除', cmds: ['/effect @p clear', '/gamemode 0'] },
+  };
+
+  // 上面是 Minecraft 1.8 的效果 ID 與指令格式。如果 mcjs 跑的是 1.5.2,
+  // 有些 ID / 指令(尤其 /gamemode、物品名)可能不同 ——
+  // 先自己在聊天欄手打一次確認有效,再填進來。
+
+  const CHAT_KEY = 'KeyT';   // 開啟聊天的鍵,預設 T
+  const MODIFIER = 'alt';    // 要按住哪個鍵才觸發:'alt' / 'ctrl' / 'shift'
+                             // 不加修飾鍵的話,你在遊戲裡按 1~9 換物品欄就會誤觸
+
+  // ================================================================
+  // 以下不用改
+  // ================================================================
+
+  // 遊戲用 canvas 收鍵盤事件,找不到就退回 document
+  function target() {
+    return document.querySelector('canvas') || document;
+  }
+
+  function sendKey(code, key, ch) {
+    const el = target();
+    for (const type of ['keydown', 'keypress', 'keyup']) {
+      if (type === 'keypress' && !ch) continue;
+      el.dispatchEvent(new KeyboardEvent(type, {
+        code, key, charCode: ch ? ch.charCodeAt(0) : 0,
+        keyCode: key.length === 1 ? key.toUpperCase().charCodeAt(0) : 0,
+        bubbles: true, cancelable: true,
+      }));
+    }
+  }
+
+  function typeText(text) {
+    for (const ch of text) sendKey('Key' + ch.toUpperCase(), ch, ch);
+  }
+
+  // ---- 指令佇列 ----------------------------------------------------
+  // 一次送多條時,每條都要「開聊天→打字→送出」。若同時發會互相打斷,
+  // 所以排成佇列,一條完全送完再送下一條。
+  const queue = [];
+  let running = false;
+
+  function enqueue(cmds) { queue.push(...cmds); pump(); }
+
+  function pump() {
+    if (running) return;
+    const cmd = queue.shift();
+    if (cmd === undefined) return;
+    running = true;
+    sendKey(CHAT_KEY, 't');                       // 開聊天
+    setTimeout(() => {
+      typeText(cmd);
+      setTimeout(() => {
+        sendKey('Enter', 'Enter');                // 送出
+        setTimeout(() => { running = false; pump(); }, 140);  // 留空檔再送下一條
+      }, 60);
+    }, 120);                                       // 等聊天欄真的開起來
+  }
+
+  // ---- 觸發 --------------------------------------------------------
+  const toggleOn = {};   // 記住每個開關目前是開還關
+
+  function trigger(code) {
+    const a = ACTIONS[code];
+    if (!a) return;
+    if (a.toggle) {
+      const on = !toggleOn[code];
+      toggleOn[code] = on;
+      enqueue(on ? a.toggle.on : a.toggle.off);
+      toast((on ? '✔ 開 ' : '✘ 關 ') + a.name);
+    } else {
+      enqueue(a.cmds);
+      toast(a.name + (a.cmds.length > 1 ? ` (${a.cmds.length} 條)` : ''));
+    }
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (MODIFIER === 'alt'   && !e.altKey)   return;
+    if (MODIFIER === 'ctrl'  && !e.ctrlKey)  return;
+    if (MODIFIER === 'shift' && !e.shiftKey) return;
+    if (!ACTIONS[e.code]) return;
+    e.preventDefault();
+    e.stopPropagation();
+    trigger(e.code);
+  }, true);
+
+  // ---- 左下角提示,才知道有沒有觸發到 -------------------------------
+  let tip = null, tipTimer = null;
+  function toast(text) {
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483647;' +
+        'font:12px Consolas,monospace;color:#ffd479;background:rgba(20,20,24,.86);' +
+        'border:1px solid #3a3a44;border-radius:6px;padding:6px 10px;pointer-events:none;' +
+        'transition:opacity .3s;';
+      document.body.appendChild(tip);
+    }
+    tip.textContent = text;
+    tip.style.opacity = '1';
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => { tip.style.opacity = '0'; }, 1400);
+  }
+
+  // 合成鍵盤事件有可能被遊戲擋掉。真的沒反應就在 console 手動測:
+  //   mcPower('/effect @p 5 999999 255')
+  window.mcPower = (cmd) => enqueue([cmd]);
+})();
+</script>
+<script>
+  function flash(btn, text){
+    const old = btn.textContent;
+    btn.textContent = text;
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  }
+
+  // 舊瀏覽器 / file:// 下 navigator.clipboard 可能不存在,用 textarea 當後備
+  function copyText(text, btn, okLabel){
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      flash(btn, ok ? okLabel : '複製失敗,請手動開檔案');
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => flash(btn, okLabel), fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.querySelectorAll('button[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => copyText(btn.dataset.copy, btn, '✓ 已複製'));
+  });
+
+  // 兩支腳本共用同一套複製邏輯
+  function wireCopy(srcId, btnId, boxId, detailsId, okLabel) {
+    const src = document.getElementById(srcId).textContent;
+    document.getElementById(boxId).value = src;   // 手動複製框:剪貼簿被擋時的保底路徑
+    const btn = document.getElementById(btnId);
+    btn.addEventListener('click', function () {
+      copyText(src, btn, okLabel);
+      // 複製失敗就自動把手動框打開,不要讓人卡住
+      setTimeout(() => {
+        if (btn.textContent.indexOf('失敗') >= 0) {
+          const d = document.getElementById(detailsId);
+          d.open = true;
+          d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 300);
+    });
+  }
+
+  wireCopy('userscript-source', 'copyScript', 'manualBox',   'manual',   '✓ 已複製,去 Tampermonkey 貼上');
+  wireCopy('fx-source',         'copyFx',     'manualFxBox', 'manualFx', '✓ 已複製,建立「新的」腳本再貼');
+  wireCopy('pw-source',         'copyPw',     'manualPwBox', 'manualPw', '✓ 已複製,建立「新的」腳本再貼');
+</script>
+</body>
+</html>

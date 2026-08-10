@@ -1,0 +1,20 @@
+{
+  "servers": [
+    {
+      "name": "mcjs relay",
+      "url": "wss://relay.mcjs.link/"
+    }
+  ],
+  "poll_interval_seconds": 30,
+  "connect_timeout_seconds": 8,
+
+  "discord_webhook_url": "",
+  "windows_toast": true,
+  "play_sound_on_down": true,
+
+  "notify_on_up": true,
+  "notify_on_down": true,
+  "notify_game_events": true,
+
+  "local_api_port": 8765
+}
